@@ -239,7 +239,7 @@ export const categories: Category[] = [
       { title: "disroot邮箱", url: "https://disroot.org/", icon: "fa-solid fa-envelope-circle-check" },
       { title: "ProtonMail", url: "https://www.protonmail.com", icon: "fa-solid fa-shield-halved" },
       { title: "tinkmail企业邮箱", url: "https://tinkmail.me/", icon: "fa-brands fa-qq" },
-      { title: "Cloudflare临时邮件", url: "https://em.bjedu.tech/", icon: "fa-solid fa-at" },
+      { title: "tuta 邮箱", url: "https://tuta.com/", icon: "fa-solid fa-at" },
       { title: "临时教育邮箱", url: "https://edumail.su/", icon: "fa-solid fa-envelopes-bulk" },
     ],
   },
