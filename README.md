@@ -15,7 +15,7 @@
 ## 技术栈
 
 - [Astro 7](https://astro.build) — 静态站点生成（Rust 编译器 + Vite 8）
-- [Bun](https://bun.sh) — 全能快速 JavaScript/TypeScript 运行时与包管理器
+- [pnpm](https://pnpm.io) — 快速、节省磁盘空间的包管理器
 - TypeScript — 链接数据、导航与搜索脚本
 - 原生 CSS — 响应式样式（`em` 断点、百分比缩放、`content-visibility: auto`、高对比度与强迫色彩模式适配）
 - [Font Awesome 7](https://fontawesome.com) — 图标（CDN 引入，配置 SRI SHA-384 校验与 `preconnect`）
@@ -25,9 +25,8 @@
 
 ```
 .
-├── .bun-version              # Bun 版本声明
 ├── astro.config.mjs
-├── bun.lock                  # Bun 锁文件
+├── pnpm-lock.yaml            # pnpm 锁文件
 ├── package.json
 ├── tsconfig.json
 ├── public/
@@ -58,22 +57,22 @@
 
 ```bash
 # 安装依赖
-bun install
+pnpm install
 
 # 启动开发服务器（默认 http://localhost:4321）
-bun dev
+pnpm dev
 
 # 构建静态产物到 dist/
-bun run build
+pnpm run build
 
 # 本地预览构建结果
-bun run preview
+pnpm run preview
 
 # TypeScript 类型检查
-bunx tsc --noEmit
+pnpm exec tsc --noEmit
 
 # 运行 Modern Web Guidance 遗留模式扫描
-bunx modern-web-guidance@latest legacy-scan src --json
+pnpm dlx modern-web-guidance@latest legacy-scan src --json
 ```
 
 ## 添加 / 修改链接
@@ -106,8 +105,8 @@ export interface Category {
 通用前置：
 
 ```bash
-bun install
-bun run build      # 产物在 dist/
+pnpm install
+pnpm run build      # 产物在 dist/
 ```
 
 部署成功后，访问 `https://<你的域名>/` 即可。
@@ -123,17 +122,16 @@ bun run build      # 产物在 dist/
 3. 选择仓库，点 **Begin setup**。
 4. 填写构建设置：
    - **Framework preset**：选 `Astro`（若无，选 `None`）
-   - **Build command**：`bun run build`
+   - **Build command**：`pnpm run build`
    - **Build output directory**：`dist`
    - **Root directory**：（留空）
-   - **环境变量**：`BUN_VERSION=latest` 或 `1.4.4`（Pages 仪表盘 → Settings → Environment variables）
 5. 点 **Save and Deploy**。首次部署约 1 分钟。
 6. 之后每次 `git push` 自动重新部署。
 
 **方式 B：直接上传 dist**
 
 ```bash
-bunx wrangler pages deploy dist --project-name=webnav-hub
+pnpm dlx wrangler pages deploy dist --project-name=webnav-hub
 ```
 
 首次会要求登录 Cloudflare 账号。部署后访问 `https://webnav-hub.pages.dev`。
@@ -151,19 +149,19 @@ Pages 项目 → **Custom domains** → **Set up a custom domain** → 输入域
 1. 把项目推送到 GitHub。
 2. 登录 [Vercel](https://vercel.com/) → **Add New…** → **Project**。
 3. 选仓库，点 **Import**。
-4. Vercel 检测到 `bun.lock` 会自动启用 Bun：
-   - **Build Command**：`bun run build`（或 `astro build`）
+4. Vercel 检测到 `pnpm-lock.yaml` 会自动启用 pnpm：
+   - **Build Command**：`pnpm run build`（或 `astro build`）
    - **Output Directory**：`dist`
-   - **Install Command**：`bun install`
+   - **Install Command**：`pnpm install`
 5. 点 **Deploy**。约 30 秒至 1 分钟完成。
 6. 之后 `git push` 自动部署（main 分支为生产）。
 
 **方式 B：CLI 部署**
 
 ```bash
-bunx vercel login
-bunx vercel              # 首次：按提示配置项目；部署到预览环境
-bunx vercel --prod       # 部署到生产
+pnpm dlx vercel login
+pnpm dlx vercel              # 首次：按提示配置项目；部署到预览环境
+pnpm dlx vercel --prod       # 部署到生产
 ```
 
 **绑定自定义域名**
@@ -180,7 +178,7 @@ Project → **Settings** → **Domains** → 输入域名 → 按提示到 DNS �
 2. 登录 [Netlify](https://app.netlify.com/) → **Add new site** → **Import an existing project**。
 3. 选择 Git 提供商并授权，选仓库。
 4. 填写构建设置：
-   - **Build command**：`bun run build`
+   - **Build command**：`pnpm run build`
    - **Publish directory**：`dist`
    - **Base directory**：（留空）
 5. 点 **Deploy site**。
@@ -191,8 +189,8 @@ Project → **Settings** → **Domains** → 输入域名 → 按提示到 DNS �
 无需 Git：
 
 ```bash
-bun run build
-bunx netlify deploy --dir=dist --prod
+pnpm run build
+pnpm dlx netlify deploy --dir=dist --prod
 ```
 
 首次会要求登录。预览 URL 类似 `https://random-name-123.netlify.app`。
@@ -207,7 +205,7 @@ Site → **Domain settings** → **Add custom domain** → 输入域名 → 按�
 
 ```toml
 [build]
-  command = "bun run build"
+  command = "pnpm run build"
   publish = "dist"
 
 [[headers]]
@@ -285,11 +283,13 @@ Site → **Domain settings** → **Add custom domain** → 输入域名 → 按�
        runs-on: ubuntu-latest
        steps:
          - uses: actions/checkout@v7
-         - uses: oven-sh/setup-bun@v2
+         - uses: pnpm/action-setup@v4
+         - uses: actions/setup-node@v4
            with:
-             bun-version: latest
-         - run: bun install --frozen-lockfile
-         - run: bun run build
+             node-version: lts/*
+             cache: "pnpm"
+         - run: pnpm install --frozen-lockfile
+         - run: pnpm run build
          - uses: actions/configure-pages@v6
          - uses: actions/upload-pages-artifact@v5
            with:
@@ -321,9 +321,9 @@ Site → **Domain settings** → **Add custom domain** → 输入域名 → 按�
 如果你不想使用 GitHub Actions 自动构建，也可以在本地完成打包并推送到独立分支：
 
 ```bash
-bun add -d gh-pages
-bun run build
-bunx gh-pages -d dist
+pnpm add -D gh-pages
+pnpm run build
+pnpm exec gh-pages -d dist
 ```
 
 随后前往仓库 **Settings** → **Pages** → **Build and deployment**，将 **Source** 保持为 `Deploy from a branch`，**Branch** 选择 `gh-pages` 即可。
