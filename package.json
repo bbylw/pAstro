@@ -2,7 +2,7 @@
   "name": "webnav-hub",
   "type": "module",
   "version": "0.1.0",
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.28.0",
   "private": true,
   "scripts": {
     "dev": "astro dev",
@@ -12,7 +12,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.5.0"
   },
   "devDependencies": {
     "typescript": "^7.0.2"
