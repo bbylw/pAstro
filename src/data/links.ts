@@ -194,7 +194,7 @@ export const categories: Category[] = [
       { title: "nssnap免费域名", url: "https://nssnap.com/", icon: "fa-solid fa-globe" },
       { title: "devs.surf 免费域名", url: "https://devs.surf/", icon: "fa-solid fa-water" },
       { title: "devs.li 免费域名", url: "https://devs.li/", icon: "fa-solid fa-code" },
-      { title: "ipv64", url: "https://ipv64.net/", icon: "fa-solid fa-server" },
+      { title: "freedns 免费域名", url: "https://freedns.my/", icon: "fa-solid fa-network-wired" },
       { title: "Zerexa Domains 免费域名", url: "https://nic.fj.kg/", icon: "fa-solid fa-globe" },
       { title: "PinMe", url: "https://pinme.eth.limo/", icon: "fa-solid fa-thumbtack" },
       { title: "sms24免费接码", url: "https://sms24.me/", icon: "fa-solid fa-comment-sms" },
