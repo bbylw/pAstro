@@ -193,6 +193,7 @@ export const categories: Category[] = [
       { title: "int.yt免费域名", url: "https://dash.int.yt/", icon: "fa-solid fa-globe" },
       { title: "nssnap免费域名", url: "https://nssnap.com/", icon: "fa-solid fa-globe" },
       { title: "devs.surf 免费域名", url: "https://devs.surf/", icon: "fa-solid fa-water" },
+      { title: "yunamo 免费域名", url: "https://yunamo.com/", icon: "fa-solid fa-earth-asia" },
       { title: "devs.li 免费域名", url: "https://devs.li/", icon: "fa-solid fa-code" },
       { title: "freedns 免费域名", url: "https://freedns.my/", icon: "fa-solid fa-network-wired" },
       { title: "Zerexa Domains 免费域名", url: "https://nic.fj.kg/", icon: "fa-solid fa-globe" },
