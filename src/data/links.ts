@@ -21,7 +21,7 @@ export const categories: Category[] = [
       { title: "千问国内版", url: "https://www.qianwen.com/", icon: "fa-solid fa-magnifying-glass" },
       { title: "chatgpt", url: "https://chatgpt.com/", icon: "fa-brands fa-google" },
       { title: "豆包", url: "https://www.doubao.com/chat/", icon: "fa-solid fa-paw" },
-      { title: "扣子空间", url: "https://space.coze.cn/", icon: "fa-solid fa-shuttle-space" },
+      { title: "Google Antigravity", url: "https://antigravity.google", icon: "fa-solid fa-rocket" },
       { title: "通义千问", url: "https://chat.qwen.ai/", icon: "fa-brands fa-rocketchat" },
       { title: "kimi", url: "https://kimi.moonshot.cn/", icon: "fa-regular fa-moon" },
       { title: "文心一言", url: "https://yiyan.baidu.com/", icon: "fa-solid fa-dumpster-fire" },
