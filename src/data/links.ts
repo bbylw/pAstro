@@ -192,6 +192,7 @@ export const categories: Category[] = [
       { title: "1984免费DNS托管", url: "https://1984.hosting/", icon: "fa-solid fa-network-wired" },
       { title: "int.yt免费域名", url: "https://dash.int.yt/", icon: "fa-solid fa-globe" },
       { title: "nssnap免费域名", url: "https://nssnap.com/", icon: "fa-solid fa-globe" },
+      { title: "devs 免费域名", url: "https://devs.dev/", icon: "fa-solid fa-laptop-code" },
       { title: "devs.surf 免费域名", url: "https://devs.surf/", icon: "fa-solid fa-water" },
       { title: "yunamo 免费域名", url: "https://yunamo.com/", icon: "fa-solid fa-earth-asia" },
       { title: "devs.li 免费域名", url: "https://devs.li/", icon: "fa-solid fa-code" },
